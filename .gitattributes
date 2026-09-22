@@ -1,0 +1,3 @@
+# Store text with LF line endings, whatever the computer
+* text=auto eol=lf
+*.woff2 binary
