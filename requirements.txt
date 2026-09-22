@@ -1,0 +1,8 @@
+anthropic>=2.0
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+duckdb
+openpyxl
+pandas
