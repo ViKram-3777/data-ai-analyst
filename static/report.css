@@ -1,0 +1,20 @@
+/* The report page. It is also printed. */
+.report-page { background: var(--paper); }
+.report-page main { max-width: 860px; margin: 0 auto; padding: 56px 28px 48px; display: grid; gap: 44px; }
+.report-page h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.report-page h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.report-page section { display: grid; gap: 14px; min-width: 0; }
+.report-head { display: grid; gap: 12px; }
+.report-head .prose { font-size: 17px; }
+.report-meta { color: var(--ink-2); }
+.report-page footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; color: var(--ink-2); display: grid; gap: 4px; }
+
+@media print {
+  @page { margin: 16mm; }
+  body.report-page { background: #fff; }
+  .report-page main { padding: 0; gap: 28px; }
+  .chart { break-inside: avoid; border: 1px solid var(--rule); }
+  .chart-tools, .tip { display: none; }
+  h2 { break-after: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
