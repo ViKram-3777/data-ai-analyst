@@ -1,0 +1,83 @@
+/* Colours, type and charts. Shared by the app and every report. */
+@font-face {
+  font-family: "Work Sans";
+  src: url("/static/fonts/work-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --desk: #e6e0d0;
+  --paper: #f5f1e6;
+  --sheet: #fdfbf5;
+  --ink: #1a1815;
+  --ink-2: #5f594c;
+  --rule: #d6cfbd;
+  --stitch: #b3ab97;
+  --cobalt: #3346c4;
+  --cobalt-deep: #26369f;
+  --terracotta: #a94a26;
+  --peach: #efb39a;
+  --sans: "Work Sans", system-ui, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 15px/1.55 var(--sans); }
+h1, h2, h3, p, ul, ol, figure, pre { margin: 0; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+code, pre { font-family: var(--mono); font-size: 0.88em; }
+
+.prose { display: grid; gap: 0.7em; max-width: 68ch; overflow-wrap: anywhere; }
+.prose ul, .prose ol { padding-left: 1.3em; display: grid; gap: 0.35em; }
+.prose li::marker { color: var(--terracotta); }
+.prose code { background: #e9e3d3; padding: 0.1em 0.35em; border-radius: 4px; }
+
+.sql { background: #ede8da; border-radius: 6px; padding: 12px 14px; overflow: auto; max-height: 340px; line-height: 1.55; white-space: pre; tab-size: 2; }
+
+.table-wrap { overflow: auto; max-height: 380px; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 7px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid #e9e3d4; max-width: 340px; overflow: hidden; text-overflow: ellipsis; }
+th { position: sticky; top: 0; background: #eee9dc; font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.empty { color: var(--ink-2); font-style: italic; }
+.table-note { padding: 8px 12px; font-size: 13px; color: var(--ink-2); }
+
+.chart { background: var(--sheet); border-radius: 8px; padding: 16px 18px 14px; min-width: 0; }
+.chart figcaption { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.chart h3 { font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.chart-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.switch { display: inline-flex; border: 1px solid var(--ink); border-radius: 99px; overflow: hidden; }
+.switch button { border: 0; background: none; padding: 3px 12px; font-size: 13px; font-weight: 500; }
+.switch button:hover { background: #ece6d7; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.switch button:focus-visible { outline-offset: -3px; border-radius: 99px; }
+.plot { position: relative; min-width: 0; }
+.plot svg { display: block; touch-action: pan-y; overflow: visible; }
+.plot svg:focus:not(:focus-visible) { outline: none; }
+.plot text { font: 500 12px var(--sans); fill: var(--ink-2); }
+.plot .tick { font-variant-numeric: tabular-nums; }
+.plot .name, .plot .value, .plot .end-label { fill: var(--ink); }
+.grid { stroke: #e8e3d5; }
+.axis { stroke: #aaa391; }
+.cross { stroke: #8b8577; }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.dot { stroke: var(--sheet); stroke-width: 2; }
+.picking .bar:not(.on) { opacity: 0.45; }
+.figure { font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; padding: 4px 0 10px; }
+.axes { font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; margin-bottom: 8px; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.key { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.line-key { width: 16px; height: 3px; border-radius: 2px; }
+.tip { position: absolute; z-index: 3; pointer-events: none; background: var(--ink); color: var(--paper); border-radius: 6px; padding: 8px 11px; font-size: 13px; line-height: 1.5; max-width: 260px; }
+.tip-head { color: #cfc8b7; }
+.tip-row { display: flex; align-items: center; gap: 7px; }
+.tip-row span { color: #cfc8b7; }
+.tip-key { width: 12px; height: 3px; border-radius: 2px; flex: none; }
