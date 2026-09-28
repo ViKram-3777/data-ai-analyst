@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spill the Tea: AI data analyst</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23fdfbf5'/%3E%3Cg stroke='%231a1815' stroke-width='2'%3E%3Crect x='6' y='17' width='5' height='9' fill='%233346c4'/%3E%3Crect x='13.5' y='12' width='5' height='14' fill='%23efb39a'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23d2673f'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/base.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#1a1815" stroke-width="2"><rect x="4" y="17" width="6" height="11" fill="#3346c4"/><rect x="13" y="11" width="6" height="17" fill="#efb39a"/><rect x="22" y="4" width="6" height="24" fill="#d2673f"/></g></svg>
+  <p class="brand">Spill the Tea</p>
+  <nav class="panes" aria-label="Panels">
+    <button type="button" data-pane="data" aria-pressed="false">Data</button>
+    <button type="button" data-pane="talk" aria-pressed="true">Analyst</button>
+    <button type="button" data-pane="report" aria-pressed="false">Report <span id="report-count"></span></button>
+  </nav>
+  <button type="button" class="pill" id="new-chat">New conversation</button>
+</header>
+
+<div class="layout" data-pane="talk">
+  <aside class="pane" id="pane-data" aria-labelledby="data-title">
+    <h2 id="data-title">Data</h2>
+    <div id="tables"></div>
+    <button type="button" class="pill wide" id="pick">Add a file</button>
+    <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,.parquet,.json,.jsonl,.ndjson" multiple hidden>
+    <p class="hint">CSV, Excel, Parquet or JSON, up to 100 MB. You can also drop files anywhere on this page.</p>
+    <p class="problem" id="upload-problem" role="alert" hidden></p>
+  </aside>
+
+  <main class="pane" id="pane-talk">
+    <div id="thread" aria-live="polite">
+      <section class="welcome" id="welcome">
+        <h1>Make your data <span class="tag">spill the tea</span></h1>
+        <p>Ask a question in plain English. The analyst writes the SQL, checks the data, and shows you the answer as charts you can turn into a report.</p>
+        <div id="starters"></div>
+      </section>
+    </div>
+
+    <div class="composer">
+      <div class="notice" id="notice" hidden>
+        <p id="notice-text"></p>
+        <div><button type="button" class="link" id="how">How to connect</button> <button type="button" class="link" id="recheck">Check again</button></div>
+      </div>
+      <form id="form">
+        <div class="switch" role="group" aria-label="Mode">
+          <button type="button" data-mode="ask" aria-pressed="true">Ask</button>
+          <button type="button" data-mode="sql" aria-pressed="false">SQL</button>
+        </div>
+        <textarea id="input" rows="1" aria-label="Your question" placeholder="Why did Harbour's revenue fall in 2025?"></textarea>
+        <button type="submit" class="primary" id="send">Ask</button>
+      </form>
+      <p class="hint" id="using" hidden></p>
+    </div>
+  </main>
+
+  <aside class="pane" id="pane-report" aria-labelledby="report-title">
+    <h2 id="report-title">Report</h2>
+    <p class="hint" id="report-empty">Add a chart with its “Add to report” button. Your report will open in any browser, without this app.</p>
+    <form id="report-form" hidden>
+      <label>Title <input id="r-title" maxlength="200" placeholder="Store performance, 2025"></label>
+      <label>Summary <textarea id="r-summary" rows="3" maxlength="10000" placeholder="The main finding, in a few sentences"></textarea></label>
+      <ol id="r-items"></ol>
+      <button type="submit" class="primary wide">Create report</button>
+      <p class="problem" id="report-problem" role="alert" hidden></p>
+    </form>
+    <div id="made" aria-live="polite"></div>
+  </aside>
+</div>
+
+<div class="drop" id="drop" hidden><p>Drop to add this data</p></div>
+
+<dialog id="connect" aria-labelledby="connect-title">
+  <h2 id="connect-title">Connect an AI model</h2>
+  <p>Asking questions in your own words needs an AI model. Gemini has a free plan with daily limits, so it is a good one to start with.</p>
+  <ol>
+    <li>Create a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</li>
+    <li>In the project folder, copy <code>.env.example</code> to a new file called <code>.env</code>.</li>
+    <li>Put your key after <code>GEMINI_API_KEY=</code> and save the file.</li>
+    <li>Come back here and choose “Check again”.</li>
+  </ol>
+  <p>To use Claude, Groq, OpenRouter or Ollama instead, change <code>ANALYST_PROVIDER</code> in the same file.</p>
+  <p><strong>What is sent:</strong> your question, your table and column names, and the results of the queries and checks the model runs. Your whole file is not sent. On Gemini’s free plan, Google uses what you send to improve its products, so do not use it for private data. With a model that Ollama runs on this computer, nothing leaves it.</p>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+
+<script src="/static/viz.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
